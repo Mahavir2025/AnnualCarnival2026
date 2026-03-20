@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mahavir Classes – Annual Carnival 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css"/>
+
+  <style>
+    :root {
+      --gold: #FFD700;
+      --gold-dark: #C8970A;
+      --gold-light: #FFF3A3;
+      --saffron: #FF6B00;
+      --deep: #0A0A1A;
+      --card-bg: rgba(255,255,255,0.04);
+      --border: rgba(255,215,0,0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--deep);
+      font-family: 'Raleway', sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Starfield BG ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,160,0,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(255,100,0,0.10) 0%, transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      padding: 20px 0 30px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .header .institute-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(22px, 6vw, 32px);
+      background: linear-gradient(135deg, #FFD700, #FFA500, #FFD700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+
+    .header .event-badge {
+      display: inline-block;
+      margin-top: 8px;
+      background: linear-gradient(90deg, var(--saffron), #FFD700, var(--saffron));
+      color: #000;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: clamp(11px, 3vw, 14px);
+      padding: 5px 20px;
+      border-radius: 30px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .header .divider {
+      margin: 16px auto;
+      width: 160px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .header .subtitle {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── Step indicators ── */
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      position: relative;
+    }
+
+    .step-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background: rgba(255,215,0,0.2);
+    }
+
+    .step-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,215,0,0.1);
+      border: 2px solid rgba(255,215,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      color: rgba(255,215,0,0.5);
+      position: relative;
+      z-index: 1;
+      transition: all 0.4s;
+    }
+
+    .step-circle.active {
+      background: linear-gradient(135deg, #d4af37, #ffd700);
+      border-color: var(--gold);
+      color: #000;
+      box-shadow: 0 0 16px rgba(255,215,0,0.5);
+    }
+
+    .step-circle.done {
+      background: rgba(255,215,0,0.15);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .step-label {
+      font-size: 10px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .step-label.active { color: var(--gold); }
+
+    /* ── Cards / Panels ── */
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      backdrop-filter: blur(10px);
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .panel-title {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* ── Frame type selector ── */
+    .frame-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .frame-card {
+      border: 2px solid rgba(255,215,0,0.2);
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: rgba(255,255,255,0.03);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .frame-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,215,0,0.08), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .frame-card:hover { border-color: rgba(255,215,0,0.5); transform: translateY(-3px); }
+    .frame-card:hover::before { opacity: 1; }
+
+    .frame-card.selected {
+      border-color: var(--gold);
+      background: rgba(255,215,0,0.08);
+      box-shadow: 0 0 20px rgba(255,215,0,0.2);
+    }
+
+    .frame-card.selected::before { opacity: 1; }
+
+    .frame-icon {
+      font-size: 28px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .frame-card .frame-type-name {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .frame-card .frame-type-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 9px;
+      color: rgba(255,255,255,0.4);
+      font-style: italic;
+    }
+
+    .selected-check {
+      display: none;
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 16px;
+      height: 16px;
+      background: var(--gold);
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .frame-card.selected .selected-check { display: flex; }
+
+    /* ── Form inputs ── */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,215,0,0.7);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,215,0,0.2);
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'Raleway', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+      background: rgba(255,215,0,0.06);
+    }
+
+    .form-group select option {
+      background: #1a1a2e;
+      color: #fff;
+    }
+
+    .form-group input::placeholder { color: rgba(255,255,255,0.3); }
+
+    /* ── Buttons ── */
+    .gold-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(90deg, #C8970A, #FFD700, #C8970A);
+      background-size: 200%;
+      background-position: left;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 2px;
+      color: #000;
+      cursor: pointer;
+      transition: all 0.4s;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .gold-btn:hover {
+      background-position: right;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255,215,0,0.35);
+    }
+
+    .gold-btn:active { transform: translateY(0); }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid rgba(255,215,0,0.4);
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      background: rgba(255,215,0,0.05);
+      box-shadow: 0 4px 20px rgba(255,215,0,0.15);
+    }
+
+    /* ── Canvas ── */
+    #canvas {
+      display: none;
+    }
+
+    .canvas-preview {
+      display: none;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255,215,0,0.3);
+      box-shadow: 0 0 40px rgba(255,150,0,0.15), 0 0 80px rgba(255,215,0,0.06);
+      margin-bottom: 20px;
+    }
+
+    .canvas-preview img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ── Action buttons ── */
+    .action-buttons {
+      display: none;
+      gap: 10px;
+      flex-direction: column;
+    }
+
+    .share-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .whatsapp-btn {
+      background: linear-gradient(90deg, #128C7E, #25D366);
+      color: #fff;
+    }
+
+    .whatsapp-btn:hover {
+      background: linear-gradient(90deg, #25D366, #128C7E);
+      box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+    }
+
+    .instagram-btn {
+      background: linear-gradient(90deg, #833ab4, #fd1d1d, #fcb045);
+      color: #fff;
+    }
+
+    .instagram-btn:hover {
+      box-shadow: 0 8px 30px rgba(253,29,29,0.3);
+      transform: translateY(-2px);
+    }
+
+    .back-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.5);
+      font-size: 12px;
+      padding: 10px;
+    }
+
+    .back-btn:hover {
+      border-color: rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.8);
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ── Crop Modal ── */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-content {
+      background: #0f0f1e;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      text-align: center;
+      font-size: 16px;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .upload-area {
+      border: 2px dashed rgba(255,215,0,0.3);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 14px;
+    }
+
+    .upload-area:hover {
+      border-color: var(--gold);
+      background: rgba(255,215,0,0.04);
+    }
+
+    .upload-icon { font-size: 32px; margin-bottom: 8px; }
+
+    .upload-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    #imageInput { display: none; }
+
+    .crop-container {
+      max-height: 280px;
+      overflow: hidden;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      background: #000;
+    }
+
+    .crop-container img { max-width: 100%; display: block; }
+
+    /* ── Loading overlay ── */
+    .loading-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(255,215,0,0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .loading-text {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    /* ── Confetti burst (CSS only) ── */
+    .confetti-piece {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      top: -20px;
+      animation: confettiFall 3s ease-in forwards;
+      z-index: 998;
+      pointer-events: none;
+    }
+
+    @keyframes confettiFall {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50%       { background-position: 100% 50%; }
+    }
+
+    /* Section transitions */
+    .section { animation: fadeUp 0.5s ease both; }
+
+    /* Ornament lines */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+      color: rgba(255,215,0,0.3);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .ornament::before, .ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,215,0,0.3), transparent);
+    }
+
+    /* ── Photo preview thumbnail ── */
+    .photo-preview-box {
+      display: none;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      margin: 0 auto 16px;
+      box-shadow: 0 0 20px rgba(255,215,0,0.3);
+    }
+
+    .photo-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 380px) {
+      .frame-grid { gap: 8px; }
+      .frame-card { padding: 10px 4px; }
+      .frame-icon { font-size: 22px; }
+    }
+
+    /* ── Hidden canvas ── */
+    #canvas { position: absolute; top: -9999px; left: -9999px; }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="institute-name">Mahavir Classes</div>
+    <div class="event-badge">✦ Annual Carnival 2026 ✦</div>
+    <div class="divider"></div>
+    <div class="subtitle">Celebration Frame Generator</div>
+  </div>
+
+  <!-- Steps -->
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-circle active" id="step1">1</div>
+      <div class="step-label active" id="stepLabel1">Frame</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle" id="step2">2</div>
+      <div class="step-label" id="stepLabel2">Details</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle" id="step3">3</div>
+      <div class="step-label" id="stepLabel3">Photo</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle" id="step4">4</div>
+      <div class="step-label" id="stepLabel4">Share</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: Frame Selection -->
+  <div id="sectionFrame" class="section">
+    <div class="panel">
+      <div class="panel-title">✦ Choose Your Frame ✦</div>
+      <div class="frame-grid">
+
+        <!-- <div class="frame-card selected" data-frame="participant" onclick="selectFrame(this)">
+          <span class="selected-check">✓</span>
+          <span class="frame-icon">🎪</span>
+          <div class="frame-type-name">I'm a Participant</div>
+          <div class="frame-type-tag">"I Participated"</div>
+        </div> -->
+
+        <div class="frame-card" data-frame="present" onclick="selectFrame(this)">
+          <span class="selected-check">✓</span>
+          <span class="frame-icon">📍</span>
+          <div class="frame-type-name">I'm Present</div>
+          <div class="frame-type-tag">"I Was There"</div>
+        </div>
+
+        <div class="frame-card" data-frame="explorer" onclick="selectFrame(this)">
+          <span class="selected-check">✓</span>
+          <span class="frame-icon">🌟</span>
+          <div class="frame-type-name">Star Explorer</div>
+          <div class="frame-type-tag">"I Explored"</div>
+        </div>
+
+      </div>
+      <div class="ornament">✦</div>
+      <button class="gold-btn" onclick="goToStep2()">Continue →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 2: Details Form -->
+  <div id="sectionDetails" class="section" style="display:none;">
+    <div class="panel">
+      <div class="panel-title" id="detailsTitle">✦ Your Details ✦</div>
+
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Standard / Class</label>
+        <select id="standard">
+          <option value="">Select your standard</option>
+          <option value="Std 10">Std 10</option>
+          <option value="Std 12Sci">Std 12 Science</option>
+          <option value="Std 12Comm.">Std 12 Commerce</option>
+          
+        </select>
+      </div>
+
+      <!-- Dynamic field based on frame -->
+      <div class="form-group" id="dynamicField">
+        <label id="dynamicLabel"></label>
+        <input type="text" id="dynamicInput" placeholder="">
+      </div>
+
+      <div class="ornament">✦</div>
+      <button class="gold-btn" onclick="goToStep3()" style="margin-bottom:10px;">Next →</button>
+      <button class="gold-btn btn-secondary" onclick="goBack(1)">← Back</button>
+    </div>
+  </div>
+
+  <!-- SECTION 3: Photo Upload -->
+  <div id="sectionPhoto" class="section" style="display:none;">
+    <div class="panel">
+      <div class="panel-title">✦ Add Your Photo ✦</div>
+
+      <div class="photo-preview-box" id="photoPreviewBox">
+        <img id="photoPreviewImg" src="" alt="preview">
+      </div>
+
+      <div class="upload-area" onclick="document.getElementById('imageInput').click()">
+        <div class="upload-icon">📸</div>
+        <div class="upload-text">Tap to upload your photo<br><small style="color:rgba(255,255,255,0.3)">Best in square format</small></div>
+      </div>
+
+      <input type="file" id="imageInput" accept="image/*">
+
+      <div class="ornament">✦</div>
+      <button class="gold-btn" id="generateBtn" onclick="triggerGenerate()" style="margin-bottom:10px;">✨ Generate Frame</button>
+      <button class="gold-btn btn-secondary" onclick="goBack(2)">← Back</button>
+    </div>
+  </div>
+
+  <!-- SECTION 4: Result -->
+  <div id="sectionResult" class="section" style="display:none;">
+    <div class="canvas-preview" id="canvasPreview">
+      <img id="previewImg" src="" alt="Your Frame">
+    </div>
+    <div class="action-buttons" id="actionButtons">
+      <button class="gold-btn" id="downloadBtn">⬇ Download Frame</button>
+      <button class="gold-btn back-btn" onclick="startOver()">↩ Create New</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Crop Modal -->
+<div id="cropModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-title">📸 Adjust Your Photo</div>
+    <div class="crop-container">
+      <img id="cropImage">
+    </div>
+    <button class="gold-btn" id="cropDone" style="margin-bottom:10px;">✓ Done</button>
+    <button class="gold-btn btn-secondary" onclick="document.getElementById('cropModal').style.display='none'">Cancel</button>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Creating Your Frame…</div>
+</div>
+
+<!-- Hidden Canvas -->
+<canvas id="canvas" width="1080" height="1080"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
