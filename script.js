@@ -190,6 +190,9 @@ function generateFinalImage() {
       document.getElementById('canvasPreview').style.display = 'block';
       document.getElementById('actionButtons').style.display = 'flex';
       shootConfetti();
+      // Show Google Review button only for Star Explorer frame
+      var reviewBtn = document.getElementById('googleReviewBtn');
+      reviewBtn.style.display = (state.frame === 'explorer') ? 'block' : 'none';
 
       document.getElementById('downloadBtn').onclick = function () {
         var a      = document.createElement('a');
